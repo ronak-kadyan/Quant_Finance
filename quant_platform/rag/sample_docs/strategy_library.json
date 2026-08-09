@@ -1,0 +1,51 @@
+[
+  {
+    "id": "strat-momentum-001",
+    "title": "Cross-Sectional Momentum in Equities",
+    "source": "Quantpedia",
+    "asset_class": "equities",
+    "text": "Cross-sectional momentum ranks a universe of stocks by trailing 3-12 month returns and goes long the top decile while shorting the bottom decile. The anomaly is attributed to investor underreaction to information and slow diffusion of news. Momentum is prone to sharp crashes during volatile market reversals, so risk overlays (e.g. volatility scaling or crash-protection filters) are commonly added. Typical rebalance frequency is monthly."
+  },
+  {
+    "id": "strat-meanrev-002",
+    "title": "Short-Term Mean Reversion via Overnight Returns",
+    "source": "Quantpedia",
+    "asset_class": "equities",
+    "text": "Overnight mean-reversion strategies exploit the tendency of stocks with extreme intraday moves to partially reverse overnight. Signals are typically constructed from the prior day's intraday return relative to its own volatility (a z-score). The strategy holds positions for one to a few days and is highly sensitive to transaction costs and slippage, making it viable primarily for liquid large-cap names with tight bid-ask spreads."
+  },
+  {
+    "id": "strat-defrisk-003",
+    "title": "Low-Volatility Anomaly and the Betting-Against-Beta Factor",
+    "source": "arXiv q-fin",
+    "asset_class": "equities",
+    "text": "Empirically, low-volatility and low-beta stocks have historically delivered risk-adjusted returns exceeding what CAPM predicts, contradicting the risk-return tradeoff. One explanation is leverage-constrained investors bidding up high-beta stocks to achieve leveraged-like returns without borrowing, compressing their risk premium. The Betting-Against-Beta (BAB) factor goes long low-beta and short high-beta assets, rebalanced to target beta-neutrality."
+  },
+  {
+    "id": "strat-hrp-004",
+    "title": "Hierarchical Risk Parity: A Machine Learning Approach to Portfolio Allocation",
+    "source": "arXiv q-fin (Lopez de Prado)",
+    "asset_class": "multi-asset",
+    "text": "Hierarchical Risk Parity (HRP) replaces the matrix inversion step of classical mean-variance optimization with hierarchical clustering on the correlation matrix, followed by recursive bisection to allocate risk across clusters. Because it never inverts the covariance matrix, HRP is far more robust to estimation error and produces more stable out-of-sample weights than Markowitz optimization, at some cost to in-sample efficiency."
+  },
+  {
+    "id": "strat-metalabel-005",
+    "title": "Meta-Labeling for Improved Bet Sizing",
+    "source": "arXiv q-fin (Lopez de Prado)",
+    "asset_class": "multi-asset",
+    "text": "Meta-labeling trains a secondary classifier on top of a primary directional model. The primary model outputs a trade direction; the secondary model predicts the probability that the primary signal will be profitable, and this probability is used to size the bet rather than to decide direction. This separation improves the F1 score of the combined system and reduces false positives during adverse market regimes."
+  },
+  {
+    "id": "strat-fx-carry-006",
+    "title": "The FX Carry Trade and Crash Risk",
+    "source": "SSRN",
+    "asset_class": "fx",
+    "text": "The FX carry trade borrows in low-interest-rate currencies and invests in high-interest-rate currencies, harvesting the interest rate differential (uncovered interest rate parity violation). Carry returns exhibit negative skewness: profits accrue steadily but the strategy is prone to sharp, correlated crashes during risk-off episodes (e.g. 2008), making tail-risk hedging and correlation to broader risk sentiment critical modeling considerations."
+  },
+  {
+    "id": "strat-optionsvol-007",
+    "title": "Volatility Risk Premium Harvesting via Short Straddles",
+    "source": "Quantpedia",
+    "asset_class": "options",
+    "text": "Implied volatility systematically exceeds realized volatility on average, creating a volatility risk premium that can be harvested by systematically selling options (e.g. short straddles or strangles), delta-hedged to isolate the volatility exposure. The strategy has a negatively skewed return profile, with steady premium income punctuated by large losses during volatility spikes, so position sizing and tail hedges are essential."
+  }
+]

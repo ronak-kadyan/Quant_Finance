@@ -1,0 +1,192 @@
+{
+  "horizon": 5,
+  "n_splits": 5,
+  "best_params": {
+    "n_estimators": 50,
+    "max_depth": 2,
+    "learning_rate": 0.03
+  },
+  "cv_rmse_mean": 0.03838921350401404,
+  "n_training_rows": 1030,
+  "feature_cols": [
+    "mom_5",
+    "mom_21",
+    "mom_63",
+    "vol_21",
+    "rsi_14"
+  ],
+  "feature_importance": {
+    "mom_5": 0.28015097975730896,
+    "mom_21": 0.21095319092273712,
+    "mom_63": 0.22001536190509796,
+    "vol_21": 0.20347914099693298,
+    "rsi_14": 0.08540122956037521
+  },
+  "leaderboard": [
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 2,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.03838921350401404,
+      "rmse_std": 0.007447221755976481
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 3,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.03883780442394693,
+      "rmse_std": 0.007537181200228793
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 2,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.03884330034460089,
+      "rmse_std": 0.00773521725107763
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 4,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.039029921821030086,
+      "rmse_std": 0.007769427875418854
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.039182734459634286,
+      "rmse_std": 0.007947500871164371
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 3,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.039538575911655965,
+      "rmse_std": 0.007904160642103144
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.0397469017392446,
+      "rmse_std": 0.008115751544573956
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.039966994308822446,
+      "rmse_std": 0.008520780274779703
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.03998630225708587,
+      "rmse_std": 0.00793629121257955
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 2,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.03998940410901776,
+      "rmse_std": 0.00848676385335292
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.040152697179555816,
+      "rmse_std": 0.008212797720666026
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 3,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.0402854004998876,
+      "rmse_std": 0.008130598168845335
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.04077589688483898,
+      "rmse_std": 0.008485650877905418
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.04098007236664207,
+      "rmse_std": 0.008131685399559422
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.041191793310981065,
+      "rmse_std": 0.008607739763350766
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.0413938017150332,
+      "rmse_std": 0.008235760748638373
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.04202569420661555,
+      "rmse_std": 0.008272873224070625
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.043128854472223546,
+      "rmse_std": 0.007806556678489029
+    }
+  ],
+  "ticker": "AAPL",
+  "version": "20260809T180243",
+  "saved_at": "2026-08-09T18:02:43.342613"
+}

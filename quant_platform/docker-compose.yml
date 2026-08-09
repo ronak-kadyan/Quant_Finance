@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: quant_chroma
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quant_platform
+    depends_on:
+      - chroma
+    environment:
+      - CHROMA_HOST=chroma
+      - CHROMA_PORT=8000
+      # Set these at `docker compose run` time or in a .env file, never bake secrets into the image
+      - WANDB_API_KEY=${WANDB_API_KEY:-}
+    volumes:
+      - platform_data:/app/quant_platform/data
+    stdin_open: true
+    tty: true
+    command: ["python", "-m", "quant_platform.pipeline"]
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quant_ui
+    depends_on:
+      - chroma
+    environment:
+      - CHROMA_HOST=chroma
+      - CHROMA_PORT=8000
+      - WANDB_API_KEY=${WANDB_API_KEY:-}
+    volumes:
+      - platform_data:/app/quant_platform/data
+    ports:
+      - "8501:8501"
+    command: ["streamlit", "run", "quant_platform/ui/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+
+volumes:
+  chroma_data:
+  platform_data:

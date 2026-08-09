@@ -1,0 +1,17 @@
+pandas
+numpy
+scipy
+backtrader
+PyPortfolioOpt
+riskfolio-lib
+quantstats
+plotly
+wandb
+openbb
+chromadb
+sentence-transformers
+yfinance
+xgboost
+scikit-learn
+joblib
+streamlit

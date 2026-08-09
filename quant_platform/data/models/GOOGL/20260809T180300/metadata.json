@@ -1,0 +1,192 @@
+{
+  "horizon": 5,
+  "n_splits": 5,
+  "best_params": {
+    "n_estimators": 50,
+    "max_depth": 2,
+    "learning_rate": 0.03
+  },
+  "cv_rmse_mean": 0.044610480701491186,
+  "n_training_rows": 1030,
+  "feature_cols": [
+    "mom_5",
+    "mom_21",
+    "mom_63",
+    "vol_21",
+    "rsi_14"
+  ],
+  "feature_importance": {
+    "mom_5": 0.18702301383018494,
+    "mom_21": 0.1383538842201233,
+    "mom_63": 0.3276795446872711,
+    "vol_21": 0.1739179641008377,
+    "rsi_14": 0.17302553355693817
+  },
+  "leaderboard": [
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 2,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.044610480701491186,
+      "rmse_std": 0.005800194375658137
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 3,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.045055779212037836,
+      "rmse_std": 0.005882516833418942
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 2,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.045154927640153754,
+      "rmse_std": 0.0058922470186154345
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 4,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.045292848567352134,
+      "rmse_std": 0.005780068375512828
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.04552758719625545,
+      "rmse_std": 0.0059171413219931265
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 3,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.04584003402071059,
+      "rmse_std": 0.005947649149695944
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.04615092366974525,
+      "rmse_std": 0.005929003801151747
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.04638084451309245,
+      "rmse_std": 0.005828480074335157
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.04640721685139759,
+      "rmse_std": 0.005985839971114837
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 2,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.046425097626453596,
+      "rmse_std": 0.006037844901968325
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.03
+      },
+      "rmse_mean": 0.046555468205975205,
+      "rmse_std": 0.005795671845631398
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 3,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.04718999520542052,
+      "rmse_std": 0.0056068009571963425
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.04749883502288566,
+      "rmse_std": 0.006054912074824063
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.047771160586035796,
+      "rmse_std": 0.005856000047825368
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "rmse_mean": 0.04781683013640538,
+      "rmse_std": 0.005634342603537974
+    },
+    {
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.04824270936611169,
+      "rmse_std": 0.005336985672944004
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.04858954919884624,
+      "rmse_std": 0.0054338653062484385
+    },
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "rmse_mean": 0.05012531804246743,
+      "rmse_std": 0.005377002119666646
+    }
+  ],
+  "ticker": "GOOGL",
+  "version": "20260809T180300",
+  "saved_at": "2026-08-09T18:03:00.996013"
+}
