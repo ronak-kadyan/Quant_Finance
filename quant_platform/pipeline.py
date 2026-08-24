@@ -25,11 +25,17 @@ from quant_platform.rag.ingest_research_log import ingest_run
 from quant_platform.data_engineering.ingestion import fetch_price_data, validate_price_data
 
 
-def _synthetic_price_data(tickers: list[str], n_days: int = 750, seed: int = 7) -> pd.DataFrame:
-    """Fallback data generator, used only if real ingestion fails (e.g. no network)."""
+def _synthetic_price_data(tickers: list[str], n_days: int = 750, seed: int = 7, drift_scale: float = 1.0) -> pd.DataFrame:
+    """
+    Fallback data generator, used if real ingestion fails (e.g. no network),
+    or on request (e.g. by dsr_sweep's --weak-signal mode) to produce a
+    near-null-hypothesis price series. drift_scale=0.0 gives a pure random
+    walk with no genuine edge for a signal to find -- useful for testing
+    that the Critic actually rejects overfit "skill" found by chance.
+    """
     rng = np.random.default_rng(seed)
     dates = pd.bdate_range(end=pd.Timestamp.today(), periods=n_days)
-    drift = rng.normal(0.0003, 0.0002, size=len(tickers))
+    drift = rng.normal(0.0003, 0.0002, size=len(tickers)) * drift_scale
     prices = {}
     for t, mu in zip(tickers, drift):
         shocks = rng.normal(mu, 0.015, size=n_days)
@@ -58,6 +64,13 @@ def run_pipeline(
     use_wandb: bool = False,
     tickers: list[str] | None = None,
     data_source: str = "yfinance",
+    model: str = "xgboost",
+    risk_method: str = "hrp",
+    lookback: int = 252,
+    horizon: int = 5,
+    use_synthetic: bool = False,
+    synthetic_seed: int = 7,
+    synthetic_drift_scale: float = 1.0,
 ) -> str:
     init_db()
     if use_wandb:
@@ -67,10 +80,13 @@ def run_pipeline(
     print(f"Started run_id={run_id}")
 
     tickers = tickers or ["AAPL", "MSFT", "GOOGL", "AMZN", "META"]
-    price_data = _load_price_data(tickers, source=data_source)
+    if use_synthetic:
+        price_data = _synthetic_price_data(tickers, seed=synthetic_seed, drift_scale=synthetic_drift_scale)
+    else:
+        price_data = _load_price_data(tickers, source=data_source)
 
-    generate_signals(run_id=run_id, price_data=price_data)
-    construct_portfolio(run_id=run_id, price_data=price_data, method="hrp")
+    generate_signals(run_id=run_id, price_data=price_data, model=model, lookback=lookback, horizon=horizon)
+    construct_portfolio(run_id=run_id, price_data=price_data, method=risk_method)
     run_backtest(run_id=run_id, price_data=price_data)
     evaluate(run_id=run_id)
     critic_result = falsify(run_id=run_id, strategy_family=strategy_family)

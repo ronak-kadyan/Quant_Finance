@@ -50,6 +50,45 @@ Set `use_wandb=True` in `run_pipeline()` (and `wandb login` beforehand) to
 enable full experiment tracking; the pipeline runs fine without it since
 `wandb` calls are no-ops when the package isn't installed/configured.
 
+**macOS note:** `quant_platform/__init__.py` sets `OMP_NUM_THREADS=1`,
+`KMP_DUPLICATE_LIB_OK=TRUE`, and `TOKENIZERS_PARALLELISM=false` before
+anything else imports. Without these, running the `model="xgboost"`
+Proposer path (which uses OpenMP internally) in the same process as the
+RAG retrieval call right after it (which loads a PyTorch/sentence-transformers
+model) reliably deadlocks the process on macOS — it hangs forever with no
+error, rather than crashing, so it's easy to mistake for a slow network
+call. If you ever see a run hang indefinitely right after an "xgboost"
+signal generation step, check these env vars are still being set.
+
+## DSR sweep (watch the Critic deflate the Sharpe ratio)
+
+`python -m quant_platform.dsr_sweep` runs several strategy variants (random
+ticker universe, model, risk method, lookback/horizon) under the same
+`strategy_family`, and prints how PSR (single-trial significance) and DSR
+(deflated for how many trials have been searched under that family, across
+the whole research-log DB) diverge as `n_trials` climbs. It writes a CSV
+and a chart to `data/test_outputs/`.
+
+```bash
+python -m quant_platform.dsr_sweep --n-trials 10 --family my_sweep
+```
+
+Real market data over ~750 days tends to have a Sharpe ratio far enough
+from zero that both PSR and DSR saturate at 1.0 and the deflation isn't
+visible — pass `--weak-signal` to run the sweep against zero-drift
+synthetic random walks instead (no genuine edge to find), which is the
+"try enough random hypotheses and one looks significant" scenario DSR
+exists to catch. If a variant's MVO optimization has nothing to optimize for (e.g. every
+asset's signal is flat/negative under `--weak-signal`), `risk_constructor.py`
+falls back to `min_volatility` automatically rather than raising — but the
+sweep still logs and skips any trial that fails for an unrelated reason,
+so one bad variant never kills the whole run.
+
+Note: `n_trials` for a `strategy_family` accumulates in the research-log
+DB across every run ever tagged with that name, not just one sweep
+invocation — rerunning the same `--family` keeps deflating DSR further.
+Use a fresh `--family` name for a clean demo run.
+
 ## Swapping in real data
 
 `pipeline._synthetic_price_data` is a placeholder. Replace it with an

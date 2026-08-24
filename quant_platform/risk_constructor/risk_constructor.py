@@ -59,14 +59,45 @@ def construct_portfolio(
 
 
 def _mean_variance_optimize(returns: pd.DataFrame, signals: pd.Series) -> pd.Series:
-    """PyPortfolioOpt EfficientFrontier max_sharpe, with L2 regularization."""
+    """
+    PyPortfolioOpt EfficientFrontier max_sharpe, with L2 regularization.
+
+    `signals` is the Proposer's raw horizon-period return prediction (e.g.
+    ~0.1-1% over a 3-10 day horizon), not an annualized expected return --
+    so it must not be compared against PyPortfolioOpt's default 2%
+    *annual* risk_free_rate, which would make max_sharpe() infeasible for
+    almost any realistic signal magnitude (this previously crashed the
+    pipeline outright whenever every asset's raw signal fell below 0.02).
+    Comparing against a 0% floor instead keeps the "which assets look best
+    on a relative basis" ranking that max_sharpe needs, without requiring
+    the signal to be on an annualized scale.
+
+    If the signal is negative/flat everywhere (e.g. no genuine edge found),
+    max_sharpe has nothing to optimize for and can still fail -- fall back
+    to min_volatility so the Risk Constructor always returns a valid
+    (if conservative) portfolio rather than raising.
+    """
     from pypfopt import EfficientFrontier, risk_models
     from pypfopt import objective_functions
+    from pypfopt.exceptions import OptimizationError
+
     mu = signals.reindex(returns.columns).fillna(0.0)
     S = risk_models.sample_cov(returns, returns_data=True)
+
     ef = EfficientFrontier(mu, S)
     ef.add_objective(objective_functions.L2_reg, gamma=0.1)
-    ef.max_sharpe()
+    try:
+        # max_sharpe raises ValueError up front if no asset's expected return
+        # exceeds risk_free_rate (common when the signal has no genuine edge,
+        # e.g. every mu <= 0), and OptimizationError if the solver itself
+        # can't find a feasible point -- both mean "there's nothing to
+        # optimize for," so fall back to min_volatility rather than crash.
+        ef.max_sharpe(risk_free_rate=0.0)
+    except (OptimizationError, ValueError):
+        ef = EfficientFrontier(mu, S)
+        ef.add_objective(objective_functions.L2_reg, gamma=0.1)
+        ef.min_volatility()
+
     weights = pd.Series(ef.clean_weights())
     return weights
 

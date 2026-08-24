@@ -1,0 +1,2 @@
+trial,run_id,universe,model,risk_method,lookback,horizon,sr_hat,psr,dsr,n_trials,passed
+1,d8cf06df-c6c1-400c-94d3-c5d738f7407a,"MSFT,AAPL,NVDA,GOOGL,XOM",ridge,hrp,252,3,1.2111590044120701,1.0,1.0,1,True
